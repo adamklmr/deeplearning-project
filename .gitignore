@@ -1,2 +1,6 @@
 benchmark_data
 preprocess_data
+
+.DS_Store
+SparseEval/methods/__pycache__
+result_data/main_result/gsm8k/anchor_points/20/main_result.pt
