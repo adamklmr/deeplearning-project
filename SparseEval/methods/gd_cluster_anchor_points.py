@@ -86,7 +86,10 @@ def generate_anchors_and_weights_kmeans(vectors, num_anchors):
         # 1. Use the points closest to the cluster centers as anchors
         anchor_points, _ = pairwise_distances_argmin_min(kmeans.cluster_centers_, vectors)
         unique_anchor_points = np.unique(anchor_points)
-    anchor_points = unique_anchor_points.tolist()
+    # FIX (our change): keep the per-cluster order of the anchors so that weights can be aligned.
+    # The original code sorted the anchors with np.unique but kept the weights in cluster order,
+    # so every anchor received the size of a different cluster.
+    anchor_points_per_cluster = np.asarray(anchor_points)
 
     # 2. Compute the size of each cluster to use as weights
     # kmeans.labels_ stores the cluster index each input vector belongs to
@@ -97,7 +100,13 @@ def generate_anchors_and_weights_kmeans(vectors, num_anchors):
     # Note: cluster indices in kmeans.labels_ match the indices of cluster_centers_
     # The order of anchor_points returned by pairwise_distances_argmin_min also matches the order of cluster_centers_
     # Therefore, we can use cluster_sizes directly as the weight array
-    weights = cluster_sizes.astype(np.float32)
+    cluster_sizes = np.bincount(kmeans.labels_, minlength=num_anchors).astype(np.float32)
+    # FIX (our change): weight of an anchor = size of the cluster(s) it represents.
+    weight_of = {}
+    for c, item in enumerate(anchor_points_per_cluster):
+        weight_of[int(item)] = weight_of.get(int(item), 0.0) + float(cluster_sizes[c])
+    anchor_points = sorted(weight_of)
+    weights = np.array([weight_of[a] for a in anchor_points], dtype=np.float32)
 
     print(f"  - KMeans anchors and weights generated. {len(anchor_points)} anchors in total.")
     return anchor_points, weights
@@ -147,7 +156,7 @@ def main():
 
     num_anchors = int(sys.argv[2])
 
-    root = f"result_data/main_result/{scenario}/anchor_points/{num_anchors}"
+    root = f"result_data/main_result/{scenario}/anchor_points_fixed/{num_anchors}"  # FIX: separate results folder
     result_file = f"{root}/main_result.pt"
     os.makedirs(root, exist_ok=True)
     
