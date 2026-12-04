@@ -1,0 +1,30 @@
+2026-12-02 20:31:04 START gd_cluster_anchor_points arc 20
+2026-12-02 20:31:18 END   gd_cluster_anchor_points arc 20  14 s
+2026-12-02 20:31:18 START gd_cluster_anchor_points arc 40
+2026-12-02 20:31:36 END   gd_cluster_anchor_points arc 40  18 s
+2026-12-02 20:31:36 START gd_cluster_anchor_points arc 60
+2026-12-02 20:32:02 END   gd_cluster_anchor_points arc 60  26 s
+2026-12-02 20:32:02 START gd_cluster_anchor_points arc 80
+2026-12-02 20:32:53 END   gd_cluster_anchor_points arc 80  51 s
+2026-12-02 20:32:53 START gd_cluster_anchor_points arc 100
+2026-12-02 20:33:37 END   gd_cluster_anchor_points arc 100  44 s
+2026-12-02 20:33:37 START gd_cluster_anchor_points_fixed arc 20
+2026-12-02 20:33:45 END   gd_cluster_anchor_points_fixed arc 20  8 s
+2026-12-02 20:33:45 START gd_cluster_anchor_points_fixed arc 40
+2026-12-02 20:34:03 END   gd_cluster_anchor_points_fixed arc 40  18 s
+2026-12-02 20:34:03 START gd_cluster_anchor_points_fixed arc 60
+2026-12-02 20:34:26 END   gd_cluster_anchor_points_fixed arc 60  23 s
+2026-12-02 20:34:26 START gd_cluster_anchor_points_fixed arc 80
+2026-12-02 20:35:14 END   gd_cluster_anchor_points_fixed arc 80  48 s
+2026-12-02 20:35:14 START gd_cluster_anchor_points_fixed arc 100
+2026-12-02 20:35:54 END   gd_cluster_anchor_points_fixed arc 100  40 s
+2026-12-02 20:35:54 START gd_cluster_mlp arc 20
+2026-12-02 21:37:09 END   gd_cluster_mlp arc 20  3675 s
+2026-12-02 21:37:09 START gd_cluster_mlp arc 40
+2026-12-02 22:36:12 END   gd_cluster_mlp arc 40  3543 s
+2026-12-02 22:36:12 START gd_cluster_mlp arc 60
+2026-12-02 23:40:20 END   gd_cluster_mlp arc 60  3848 s
+2026-12-02 23:40:20 START gd_cluster_mlp arc 80
+2026-12-03 00:46:12 END   gd_cluster_mlp arc 80  3952 s
+2026-12-03 00:46:12 START gd_cluster_mlp arc 100
+2026-12-03 01:57:36 END   gd_cluster_mlp arc 100  4284 s
