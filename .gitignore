@@ -4,3 +4,13 @@ preprocess_data
 .DS_Store
 SparseEval/methods/__pycache__
 result_data/main_result/gsm8k/anchor_points/20/main_result.pt
+
+# Raw training logs (large; timing summaries in logs/arc_time.log, logs/mlp_rep_times.csv are kept)
+logs/arc_gd_cluster_*
+
+# GSM8K outputs (not part of the ARC submission)
+result_data/main_result/gsm8k/
+
+# Local wrapper outputs / scratch
+repro/results/
+Claude outputs/
